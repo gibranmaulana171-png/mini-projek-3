@@ -1,0 +1,272 @@
+/* ===== WEATHER MAP MODULE CSS ===== */
+
+.mapSection {
+  margin-bottom: var(--spacing-lg);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.sectionTitle {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+[data-theme="light"] .sectionTitle {
+  color: var(--navy);
+}
+
+.sectionTitleIcon {
+  font-size: 20px;
+}
+
+.mapTabs {
+  display: flex;
+  gap: var(--spacing-xs);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-full);
+  padding: 4px;
+}
+
+.mapTab {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+  background: transparent;
+  font-family: var(--font-secondary);
+}
+
+.mapTab:hover {
+  color: var(--white);
+}
+
+.mapTab.activeTab {
+  background: linear-gradient(135deg, #3B82F6, #60A5FA);
+  color: var(--white);
+  box-shadow: 0 2px 10px rgba(59,130,246,0.4);
+}
+
+/* Map container */
+.mapContainer {
+  position: relative;
+  background: linear-gradient(135deg, rgba(15,23,42,0.7) 0%, rgba(30,58,95,0.6) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  height: 320px;
+}
+
+[data-theme="light"] .mapContainer {
+  background: linear-gradient(135deg, rgba(219,234,254,0.7) 0%, rgba(147,197,253,0.5) 100%);
+  border-color: rgba(255,255,255,0.5);
+}
+
+/* SVG map */
+.mapSvg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Grid lines */
+.gridLine {
+  stroke: rgba(255,255,255,0.05);
+  stroke-width: 1;
+}
+
+[data-theme="light"] .gridLine {
+  stroke: rgba(15,23,42,0.06);
+}
+
+/* City markers */
+.cityMarker {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cityMarker:hover .markerRing {
+  r: 18;
+  opacity: 0.3;
+}
+
+.markerRing {
+  transition: all var(--transition-normal);
+}
+
+.markerPulse {
+  animation: markerPulse 2.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes markerPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 0;   transform: scale(2.2); }
+}
+
+.markerDot {
+  transition: r var(--transition-fast);
+}
+
+.cityMarker:hover .markerDot {
+  r: 7;
+}
+
+.cityLabel {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 600;
+  fill: rgba(255,255,255,0.9);
+  pointer-events: none;
+}
+
+[data-theme="light"] .cityLabel {
+  fill: var(--navy);
+}
+
+.cityTemp {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--white);
+  pointer-events: none;
+}
+
+[data-theme="light"] .cityTemp {
+  fill: var(--navy);
+}
+
+.cityIcon {
+  font-size: 18px;
+  pointer-events: none;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: rgba(15,23,42,0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+  min-width: 130px;
+  box-shadow: var(--shadow-lg);
+  z-index: 10;
+}
+
+[data-theme="light"] .tooltip {
+  background: rgba(255,255,255,0.97);
+  border-color: rgba(15,23,42,0.12);
+}
+
+.tooltipCity {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+[data-theme="light"] .tooltipCity {
+  color: var(--navy);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 2px;
+}
+
+[data-theme="light"] .tooltipRow {
+  color: var(--gray-dark);
+}
+
+.tooltipValue {
+  font-weight: 600;
+  color: var(--white);
+}
+
+[data-theme="light"] .tooltipValue {
+  color: var(--navy);
+}
+
+/* Map legend */
+.mapLegend {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: var(--spacing-md);
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: rgba(15,23,42,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+}
+
+[data-theme="light"] .legendItem {
+  background: rgba(255,255,255,0.8);
+  border-color: rgba(15,23,42,0.1);
+  color: var(--gray-dark);
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+/* Map overlay label */
+.mapOverlayLabel {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  padding: 6px 14px;
+  background: rgba(59,130,246,0.2);
+  border: 1px solid rgba(96,165,250,0.35);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sky-blue-light);
+  backdrop-filter: blur(8px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .mapContainer {
+    height: 240px;
+  }
+
+  .mapTabs {
+    display: none;
+  }
+}

@@ -1,0 +1,231 @@
+/* ===== APP LAYOUT MODULE CSS ===== */
+
+.appLayout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Main content area */
+.mainContent {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left var(--transition-normal);
+}
+
+/* Page content */
+.pageContent {
+  flex: 1;
+  padding: var(--spacing-xl);
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Staggered fade-in for each section ── */
+.animItem {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.loaded .animItem {
+  animation: sectionFadeIn 0.55s ease forwards;
+}
+
+@keyframes sectionFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Welcome Banner ── */
+.welcomeBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: linear-gradient(135deg, rgba(252, 211, 77, 0.13), rgba(245, 158, 11, 0.07));
+  border: 1px solid rgba(252, 211, 77, 0.22);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--spacing-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle shimmer line on top */
+.welcomeBanner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(252,211,77,0.6), transparent);
+}
+
+.welcomeText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.welcomeGreeting {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.welcomeGreeting span {
+  background: linear-gradient(135deg, #FCD34D, #F59E0B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcomeSubtext {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.58);
+  font-weight: 400;
+}
+
+/* Light mode overrides */
+[data-theme="light"] .welcomeGreeting {
+  color: var(--navy);
+}
+[data-theme="light"] .welcomeSubtext {
+  color: var(--gray-dark);
+}
+
+/* Stats row */
+.welcomeStats {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex-shrink: 0;
+}
+
+.welcomeStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.welcomeStatValue {
+  font-family: var(--font-primary);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+}
+
+[data-theme="light"] .welcomeStatValue {
+  color: var(--navy);
+}
+
+.welcomeStatLabel {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .welcomeStatLabel {
+  color: var(--gray-dark);
+}
+
+.welcomeStatDivider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+}
+
+[data-theme="light"] .welcomeStatDivider {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+/* ── Footer ── */
+.footer {
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  font-family: var(--font-secondary);
+}
+
+[data-theme="light"] .footer {
+  border-top-color: rgba(15, 23, 42, 0.1);
+  color: var(--gray-dark);
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.footerDot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="light"] .footerDot {
+  background: var(--gray-medium);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .mainContent {
+    margin-left: 0;
+  }
+
+  .pageContent {
+    padding: var(--spacing-md);
+  }
+
+  .welcomeBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .welcomeStats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .welcomeStatDivider {
+    display: none;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    text-align: center;
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .pageContent {
+    padding: var(--spacing-sm);
+  }
+
+  .welcomeGreeting {
+    font-size: 17px;
+  }
+}

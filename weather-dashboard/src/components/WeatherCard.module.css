@@ -1,0 +1,433 @@
+/* ===== WEATHER CARD (HERO) MODULE CSS ===== */
+
+.heroSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ── Main Hero Card ── */
+.heroCard {
+  position: relative;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.4) 0%, rgba(96, 165, 250, 0.2) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+[data-theme="light"] .heroCard {
+  background: linear-gradient(135deg, rgba(59,130,246,0.18) 0%, rgba(147,197,253,0.25) 100%);
+  border-color: rgba(255,255,255,0.6);
+  box-shadow: 0 8px 32px rgba(59,130,246,0.12);
+}
+
+.heroCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3);
+}
+
+/* Decorative circles */
+.heroCard::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, transparent 70%);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+
+.heroCard::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(252, 211, 77, 0.1) 0%, transparent 70%);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+
+/* Card header */
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+}
+
+.locationInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cityName {
+  font-family: var(--font-primary);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+[data-theme="light"] .cityName {
+  color: var(--navy);
+}
+
+.countryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+}
+
+[data-theme="light"] .countryBadge {
+  color: var(--gray-dark);
+}
+
+.liveIndicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  color: #34D399;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  background: #34D399;
+  border-radius: var(--radius-full);
+  animation: livePulse 2s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Temperature display */
+.tempDisplay {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.weatherIconLarge {
+  font-size: 80px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 20px rgba(255, 255, 255, 0.2));
+  animation: iconFloat 4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.tempInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.temperature {
+  font-family: var(--font-primary);
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+[data-theme="light"] .temperature {
+  color: var(--navy);
+}
+
+.tempUnit {
+  font-size: 32px;
+  font-weight: 400;
+  vertical-align: super;
+  letter-spacing: 0;
+}
+
+.feelsLike {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+[data-theme="light"] .feelsLike {
+  color: var(--gray-dark);
+}
+
+.conditionText {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+  margin-top: 4px;
+}
+
+[data-theme="light"] .conditionText {
+  color: var(--navy);
+}
+
+.descriptionText {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 2px;
+}
+
+[data-theme="light"] .descriptionText {
+  color: var(--gray-dark);
+}
+
+/* Date time */
+.dateTime {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: var(--spacing-md);
+}
+
+[data-theme="light"] .dateTime {
+  border-color: rgba(15,23,42,0.1);
+}
+
+.dateText {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="light"] .dateText {
+  color: var(--gray-dark);
+}
+
+.timeText {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+[data-theme="light"] .timeText {
+  color: var(--navy);
+}
+
+/* Quick stats row */
+.quickStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-fast);
+  gap: 3px;
+}
+
+[data-theme="light"] .statItem {
+  background: rgba(255,255,255,0.5);
+  border-color: rgba(255,255,255,0.7);
+}
+
+.statItem:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+.statIcon {
+  font-size: 18px;
+}
+
+.statValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  font-family: var(--font-primary);
+}
+
+[data-theme="light"] .statValue {
+  color: var(--navy);
+}
+
+.statLabel {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+[data-theme="light"] .statLabel {
+  color: var(--gray-dark);
+}
+
+/* ── Cities panel ── */
+.citiesPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.citiesPanelTitle {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-xs);
+}
+
+[data-theme="light"] .citiesPanelTitle {
+  color: var(--gray-dark);
+}
+
+.cityCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="light"] .cityCard {
+  background: rgba(255,255,255,0.45);
+  border-color: rgba(255,255,255,0.65);
+}
+
+.cityCard:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(4px);
+}
+
+.cityCard.activeCity {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(96, 165, 250, 0.15));
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+[data-theme="light"] .cityCard.activeCity {
+  background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(147,197,253,0.2));
+  border-color: rgba(59,130,246,0.35);
+}
+
+.cityCard.activeCity::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #60A5FA, #3B82F6);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+.cityCardIcon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.cityCardInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.cityCardName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  font-family: var(--font-primary);
+}
+
+[data-theme="light"] .cityCardName {
+  color: var(--navy);
+}
+
+.cityCardCondition {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 2px;
+}
+
+[data-theme="light"] .cityCardCondition {
+  color: var(--gray-dark);
+}
+
+.cityCardTemp {
+  font-family: var(--font-primary);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .cityCardTemp {
+  color: var(--navy);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .heroSection {
+    grid-template-columns: 1fr;
+  }
+
+  .citiesPanel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .citiesPanelTitle {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .temperature {
+    font-size: 56px;
+  }
+
+  .weatherIconLarge {
+    font-size: 60px;
+  }
+
+  .heroCard {
+    padding: var(--spacing-lg);
+  }
+
+  .citiesPanel {
+    grid-template-columns: 1fr;
+  }
+}
